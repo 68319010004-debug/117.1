@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup ข้อความต้อนรับ</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: "Sarabun", sans-serif;
+            background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:#fff;
+            width:500px;
+            padding:40px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,.3);
+            text-align:center;
+        }
+
+        h1{
+            color:#1E3A8A;
+            margin-bottom:20px;
+        }
+
+        #welcome{
+            font-size:24px;
+            color:#333;
+            font-weight:bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>ระบบต้อนรับผู้ใช้งาน</h1>
+    <p id="welcome"></p>
+</div>
+
+<script>
+    // รับชื่อผู้ใช้ผ่าน Popup
+    let username = prompt("กรุณากรอกชื่อของคุณ");
+
+    // ตรวจสอบว่ากรอกชื่อหรือไม่
+    if(username == null || username.trim() == ""){
+        username = "ผู้เยี่ยมชม";
+    }
+
+    // แสดงข้อความต้อนรับ
+    document.getElementById("welcome").innerHTML =
+        "🎉 ยินดีต้อนรับ คุณ " + username + " สู่เว็บไซต์ของเรา 🎉";
+</script>
+
+</body>
+</html>
